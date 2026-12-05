@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: >-
+    Counterexample to Schauz's On-line List Edge Coloring Conjecture
+  description: >-
+    Standalone Lean 4.35.0 formalization disproving Uwe Schauz's On-line List Edge Coloring
+    Conjecture (European J. Oper. Res. 254 (2016) 746–754; arXiv:1509.00488), which asserts
+    that the edge-paintability index (on-line list chromatic index) chi'_P(G) equals the
+    chromatic index chi'(G) for every finite loopless multigraph G. The two Palomar
+    Comparator-checked headline theorems in Challenge.lean establish directly over Mathlib's
+    SimpleGraph, SimpleGraph.lineGraph, SimpleGraph.chromaticNumber, and Combinatorial
+    Nullstellensatz that: (1) OnlineListEdgeColouringConjecture is false already on finite
+    simple graphs (not_onlineListEdgeColouringConjecture), and (2) the 8-vertex cubic simple
+    graph G8 obtained from K_{3,3} by truncating one vertex to a triangle satisfies
+    G8.IsRegularOfDegree 3, chromaticIndex G8 = 3, listChromaticIndex G8 = 3, and
+    paintChromaticIndex G8 = 4 (G8_separation). In particular, L(G8) is a line graph strictly
+    separating on-line choosability (paintability) from ordinary list choosability and
+    chromatic index: chi'(G8) = chi'_l(G8) = 3 < 4 = chi'_P(G8). The proof combines a
+    kernel-checked 271-state winning strategy for Lister with three tokens per edge
+    (Lister.lean, ListerCertificate.lean), a 64-witness Combinatorial Nullstellensatz
+    colour-class reduction leaving 10 admissible colour classes and 6 explicit pattern
+    colourings (Nullstellensatz.lean, Choosability.lean; independently confirming the offline
+    3-edge-choosability of G8 verified via Dvorak's arXiv:2301.06571 strengthening in E.
+    Vitkova's 2026 Charles University bachelor thesis), and an explicit orientation of L(G8)
+    with out-degrees at most 3 and verified kernels on all 4,096 vertex subsets via the
+    on-line kernel method (KernelOrientation.lean, Game.lean). Supporting results in Game.lean
+    (such as paintability implying choosability and the on-line Bondy-Boppana-Siegel kernel
+    lemma) are classical background (Schauz 2009; Zhu 2009) and are not claimed as novel.
+    Every proof is checked by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean,
+    zero native_decide, and only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound). The offline List Edge Coloring Conjecture (chi'_l(G) = chi'(G)) remains open
+    in general.
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C15
+    - 05C57
+    - 05C76
+sources:
+  - title: >-
+      Disproof of Schauz's On-line List Edge Coloring Conjecture via G8
+    type: original-proof
+    authors:
+      - Toru Tanaka
+    relationship: other
+    note: >-
+      Original counterexample and self-contained Lean 4.35.0 formalization establishing
+      chi'(G8) = chi'_l(G8) = 3 < 4 = chi'_P(G8) and refuting Schauz's On-line List Edge
+      Coloring Conjecture (arXiv:1509.00488). Offline 3-edge-choosability of G8 was previously
+      verified in E. Vitkova's Charles University bachelor thesis (2026) and is independently
+      reproved here in Lean via 64 kernel-checked Combinatorial Nullstellensatz witnesses.
+  - title: "The tournament scheduling problem with absences"
+    type: paper
+    id: "doi:10.1016/j.ejor.2016.04.056"
+    authors:
+      - Uwe Schauz
+    relationship: other
+    note: >-
+      European J. Oper. Res. 254 (2016), 746–754 (also arXiv:1509.00488v2). Names and states
+      the On-line List Edge Coloring Conjecture chi'_P(G) = chi'(G) refuted here.
+  - title: "Mr. Paint and Mrs. Correct"
+    type: paper
+    id: "doi:10.37236/166"
+    authors:
+      - Uwe Schauz
+    relationship: other
+    note: >-
+      Electron. J. Combin. 16(1) (2009), #R77. Introduces the paint game (Mr. Paint and
+      Mrs. Correct) and proves the on-line version of Galvin's theorem for bipartite multigraphs.
+  - title: "On-Line List Colouring of Graphs"
+    type: paper
+    id: "doi:10.37236/216"
+    authors:
+      - Xuding Zhu
+    relationship: other
+    note: >-
+      Electron. J. Combin. 16(1) (2009), #R127. Independently introduces on-line list colouring
+      (paintability) and separates on-line from ordinary vertex choosability.
+  - title: "A Paintability Version of the Combinatorial Nullstellensatz, and List Colorings of k-partite k-uniform Hypergraphs"
+    type: paper
+    id: "doi:10.37236/448"
+    authors:
+      - Uwe Schauz
+    relationship: other
+    note: >-
+      Electron. J. Combin. 17(1) (2010), #R176. Background showing that a nonzero Alon-Tarsi
+      coefficient implies on-line list choosability, explaining why counterexamples must have
+      vanishing signed one-factorization sum.
+  - title: "Computing the list chromatic index of graphs"
+    type: paper
+    id: "doi:10.1016/j.jda.2018.11.014"
+    authors:
+      - Uwe Schauz
+    relationship: other
+    note: >-
+      J. Discrete Algorithms 52–53 (2018), 182–191 (also arXiv:1705.00484v1, Section 4.1).
+      Identifies G8 as one of the three small zero-sum regular graphs on 8 vertices left open
+      by the Alon-Tarsi sign test.
+  - title: "An efficient implementation and a strengthening of Alon-Tarsi list coloring method"
+    type: preprint
+    id: "doi:10.48550/arXiv.2301.06571"
+    authors:
+      - Zdeněk Dvořák
+    relationship: other
+    note: >-
+      Inspires the colour-class Combinatorial Nullstellensatz reduction formalized in
+      Choosability.lean to prove 3-edge-choosability of G8 despite its vanishing top
+      Alon-Tarsi coefficient.
+  - title: "Colorings and orientations of graphs"
+    type: paper
+    id: "doi:10.1007/bf01204715"
+    authors:
+      - Noga Alon
+      - Michael Tarsi
+    relationship: other
+    note: >-
+      Combinatorica 12 (1992), 125–134. Classical algebraic graph-colouring method underlying
+      Nullstellensatz.lean.
+  - title: "The List Chromatic Index of a Bipartite Multigraph"
+    type: paper
+    id: "doi:10.1006/jctb.1995.1011"
+    authors:
+      - Fred Galvin
+    relationship: other
+    note: >-
+      J. Combin. Theory Ser. B 63 (1995), 153–158. Proves the List Edge Coloring Conjecture for
+      bipartite multigraphs via kernel-perfect orientations.
+  - title: "List edge colourings of some 1-factorable multigraphs"
+    type: paper
+    id: "doi:10.1007/bf01261320"
+    authors:
+      - Mark N. Ellingham
+      - Luis Goddyn
+    relationship: other
+    note: >-
+      Combinatorica 16 (1996), 343–352. Proves the List Edge Coloring Conjecture for planar
+      regular class 1 multigraphs via Alon-Tarsi.
+  - title: "Asymptotically Good List-Colorings"
+    type: paper
+    id: "doi:10.1006/jcta.1996.0001"
+    authors:
+      - Jeff Kahn
+    relationship: other
+    note: >-
+      J. Combin. Theory Ser. A 73 (1996), 1–59. Proves chi'_l(G) <= (1 + o(1)) Delta(G) for
+      simple graphs.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of both headline theorems in Challenge.lean
+    (not_onlineListEdgeColouringConjecture and G8_separation) using only the three standard
+    Lean axioms (propext, Classical.choice, Quot.sound) and zero native_decide. All
+    combinatorial certificates (the 271-state Lister strategy, 64 Combinatorial Nullstellensatz
+    witnesses and 4,096 colour-class covers, and 4,096 orientation kernels) are checked directly
+    by the Lean kernel via decide +kernel. The offline List Edge Coloring Conjecture remains
+    open in general and is not claimed to be settled.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI-assisted mathematical discovery, exact combinatorial search for winning Lister
+        strategies and Nullstellensatz witnesses, Lean 4.35.0 formalization over Mathlib,
+        automated statement-fidelity and literature audits, and standalone module-system
+        packaging under human supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows assisted with discovering the counterexample G8, generating the
+    271-state Lister winning strategy, 64 Combinatorial Nullstellensatz witnesses, and
+    kernel-perfect orientation of L(G8), writing the Lean 4.35.0 proofs over Mathlib, and
+    packaging the standalone Palomar Comparator repository under supervision by Toru Tanaka.
+    Every certificate and proof obligation is verified mechanically by the Lean 4.35.0 kernel
+    with zero native_decide.
+fidelity:
+  divergences: >-
+    In Challenge.lean, all definitions are stated directly over Mathlib's SimpleGraph,
+    SimpleGraph.lineGraph, and SimpleGraph.chromaticNumber without custom wrappers or hidden
+    hypotheses. Four minor formalization conventions deserve explicit disclosure:
+    (1) OnlineListEdgeColouringConjecture is formulated for all finite simple graphs
+    `(V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]`.
+    Schauz (2016, arXiv:1509.00488) states the conjecture for all finite loopless multigraphs;
+    because every finite simple graph is a finite loopless multigraph, refuting the simple-graph
+    statement strictly refutes the full multigraph conjecture.
+    (2) IsChoosable quantifies over colour types `α : Type` (universe `Type 0`). For every
+    finite graph, any finite collection of finite colour lists injects into `ℕ : Type`, so
+    restricting `α` to `Type` is mathematically equivalent to allowing arbitrary colour universes.
+    (3) Paintable H W t is defined as an inductive predicate whose constructor carries Painter's
+    response function `answer : Finset V → Finset V` on nonempty subsets `U ⊆ W`. Game.lean
+    proves `paintable_iff`, showing equivalence with the standard alternating-quantifier
+    turn-by-turn formulation (`∀ U ⊆ W, U.Nonempty → ∃ I ⊆ U, H.IsIndepSet I ∧ Paintable H
+    (W \ I) (fun v => if v ∈ U then t v - 1 else t v)`).
+    (4) chromaticIndex G takes values in `ℕ∞` (matching Mathlib's `SimpleGraph.chromaticNumber`),
+    while `listChromaticIndex G` and `paintChromaticIndex G` take values in `ℕ` via `sInf`
+    (guaranteed nonempty for every finite graph); OnlineListEdgeColouringConjecture compares
+    `(paintChromaticIndex G : ℕ∞) = chromaticIndex G`.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Automated statement-fidelity, literature, and Lean hygiene audit"
+    - "Standalone Lean 4.35.0 build, axiom, and Palomar Comparator verification"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka
+    supervised the workflow as responsible author and maintainer. Palomar Comparator checks
+    the two headline theorems listed in comparator.json; Lean 4.35.0 checks both those
+    theorems and all supporting modules in OnlineListEdgeColouring/.
+alignment:
+  namespace: OnlineListEdgeColouring
+  statements:
+    - source: "Disproof of Schauz's On-line List Edge Coloring Conjecture (chi'_P(G) = chi'(G))"
+      lean: "OnlineListEdgeColouring.not_onlineListEdgeColouringConjecture"
+      module: Challenge
+      status: proved
+      note: >-
+        Refutes `OnlineListEdgeColouringConjecture` by exhibiting `G8 : SimpleGraph (Fin 8)`
+        with `paintChromaticIndex G8 = 4` and `chromaticIndex G8 = 3`.
+    - source: "Exact separation chi'(G8) = chi'_l(G8) = 3 < 4 = chi'_P(G8) on the cubic graph G8"
+      lean: "OnlineListEdgeColouring.G8_separation"
+      module: Challenge
+      status: proved
+      note: >-
+        Establishes `G8.IsRegularOfDegree 3 ∧ chromaticIndex G8 = 3 ∧ listChromaticIndex G8 = 3
+        ∧ paintChromaticIndex G8 = 4`.
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

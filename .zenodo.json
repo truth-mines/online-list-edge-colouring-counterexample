@@ -1,0 +1,84 @@
+{
+  "title": "Counterexample to Schauz's On-line List Edge Coloring Conjecture (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization disproving Uwe Schauz's On-line List Edge Coloring Conjecture (European J. Oper. Res. 254 (2016) 746-754; arXiv:1509.00488). Directly over Mathlib's SimpleGraph, lineGraph, chromaticNumber, and Combinatorial Nullstellensatz, we prove that the 8-vertex cubic simple graph G8 (K_{3,3} with one vertex truncated to a triangle) satisfies chromatic index 3, list chromatic index 3, and edge-paintability index 4 (chi'(G8) = chi'_l(G8) = 3 < 4 = chi'_P(G8)), refuting the conjecture even for finite simple cubic graphs and separating on-line from ordinary list edge-colouring on a line graph. All proofs are verified by the Lean 4.35.0 kernel with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound). The offline List Edge Coloring Conjecture remains open in general.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "graph theory",
+    "list edge coloring",
+    "paintability",
+    "on-line list coloring",
+    "Combinatorial Nullstellensatz",
+    "line graphs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.ejor.2016.04.056",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1509.00488",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.37236/166",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.37236/216",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.37236/448",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jda.2018.11.014",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1705.00484",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2301.06571",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf01204715",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jctb.1995.1011",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf01261320",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jcta.1996.0001",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

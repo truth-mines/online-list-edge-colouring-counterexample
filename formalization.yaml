@@ -21,8 +21,9 @@ project:
     (Lister.lean, ListerCertificate.lean), a 64-witness Combinatorial Nullstellensatz
     colour-class reduction leaving 10 admissible colour classes and 6 explicit pattern
     colourings (Nullstellensatz.lean, Choosability.lean; independently confirming the offline
-    3-edge-choosability of G8 verified via Dvorak's arXiv:2301.06571 strengthening in E.
-    Vitkova's 2026 Charles University bachelor thesis), and an explicit orientation of L(G8)
+    3-edge-choosability of G8 verified via Zdeněk Dvořák's arXiv:2301.06571 strengthening in
+    Eliška Vítková's 2026 Charles University bachelor's thesis, hdl:20.500.11956/213325), and an
+    explicit orientation of L(G8)
     with out-degrees at most 3 and verified kernels on all 4,096 vertex subsets via the
     on-line kernel method (KernelOrientation.lean, Game.lean). Supporting results in Game.lean
     (such as paintability implying choosability and the on-line Bondy-Boppana-Siegel kernel
@@ -53,9 +54,80 @@ sources:
     note: >-
       Original counterexample and self-contained Lean 4.35.0 formalization establishing
       chi'(G8) = chi'_l(G8) = 3 < 4 = chi'_P(G8) and refuting Schauz's On-line List Edge
-      Coloring Conjecture (arXiv:1509.00488). Offline 3-edge-choosability of G8 was previously
-      verified in E. Vitkova's Charles University bachelor thesis (2026) and is independently
-      reproved here in Lean via 64 kernel-checked Combinatorial Nullstellensatz witnesses.
+      Coloring Conjecture (doi:10.1016/j.ejor.2016.04.056; arXiv:1509.00488). Offline
+      3-edge-choosability of all 3-regular graphs on at most 8 vertices (including G8) was
+      previously established in Eliška Vítková's 2026 Charles University bachelor's thesis
+      (https://hdl.handle.net/20.500.11956/213325) and is independently reproved here in Lean 4
+      via 64 kernel-checked Combinatorial Nullstellensatz witnesses; the claimed novel result is
+      the online lower bound chi'_P(G8) = 4 and the resulting strict line-graph separation
+      chi'(G8) = chi'_l(G8) = 3 < 4 = chi'_P(G8). Literature search supporting originality
+      (conducted 2026-12-06T01:33:03Z UTC): a structured 12-venue search (up to 5 results per
+      query per venue, excluding this repository; all 12 venues returned status ok) queried
+      (1) google-deepmind/formal-conjectures GitHub PRs/issues, (2) GitHub-wide issues/PRs,
+      (3) GitHub public repositories, (4) GitHub code search, (5) Palomar Registry API
+      (data.palomar-registry.org), (6) lefttosolve2/open-math-agents, (7) arXiv API
+      (export.arxiv.org), (8) OpenAlex Works API (api.openalex.org), (9) Hexagon Math API
+      (hexagonmath.org), (10) Zenodo API (zenodo.org), (11) isitsolved.com, and (12) five watched
+      public AI-math/Lean repositories (kolinhuang0427/open-math-results,
+      kolinhuang0427/open-conjectures, LuminaBench/solved-conjectures, openai/math,
+      jaakkokulhia/game-theory-pack) using the 7 exact query strings: "On-line List Edge Coloring
+      Conjecture", "online list edge coloring conjecture", "edge paintability counterexample",
+      "paintability line graph counterexample", "edge-paintable cubic graph", "G8 paintability",
+      and "truncated K_{3,3} paintability". In addition, on 2026-12-06 we inspected all OpenAlex
+      forward citations of Schauz (2016, doi:10.1016/j.ejor.2016.04.056; 6 citing works), Schauz
+      (2018, doi:10.1016/j.jda.2018.11.014; 5 citing works), and Dvořák (2023, arXiv:2301.06571;
+      2 indexed citing works), and ran broader arXiv and OpenAlex phrase queries for "edge-paintability",
+      "edge paintability", "paintability" AND "line graph", and "on-line list edge" OR "online
+      list edge". Findings: the exact-phrase sweep returned Schauz's original 2016 paper
+      (arXiv:1509.00488 / doi:10.1016/j.ejor.2016.04.056) and only unrelated lexical matches
+      (a JavaScript racing repository, a coatings paper, and unrelated open-problem snippets);
+      forward-citation and broader queries returned only sports-timetabling applications,
+      unrelated online-algorithm edge-colouring papers, or positive partial list/paintability
+      results (such as Schauz 2009 and McDonald–Puleo 2017). No prior counterexample to Schauz's
+      On-line List Edge Coloring Conjecture and no prior line graph separating chi'_P > chi'_l or
+      chi'_P > chi' was found in any searched venue. Disclosure: zero hits across these 12
+      public venues and citation sweeps do not prove absolute priority; unpublished work,
+      conference talks, paywalled or non-English literature not indexed in these APIs, or results
+      using different terminology outside the searched venues were not covered, so priority
+      outside the searched venues remains unknown.
+  - title: >-
+      Experimentální ověření hypotézy o hranové vybíravosti (Experimental evaluation of the edge
+      choosability conjecture)
+    type: thesis
+    id: "https://hdl.handle.net/20.500.11956/213325"
+    authors:
+      - Eliška Vítková
+    contributors:
+      - name: Zdeněk Dvořák
+        role: advisor
+      - name: Vít Jelínek
+        role: referee
+    relationship: other
+    note: >-
+      Bachelor's thesis (Bc.), Charles University, Faculty of Mathematics and Physics, Computer
+      Science Institute of Charles University; written in Czech with Czech and English abstracts;
+      defended 2026-09-09. Persistent locators: Charles University Digital Repository handle
+      https://hdl.handle.net/20.500.11956/213325 (resolves via the Handle System to
+      https://dspace.cuni.cz/handle/20.500.11956/213325), Czech National Repository of Grey
+      Literature (NUŠL) https://www.nusl.cz/ntk/nusl-782718 (https://invenio.nusl.cz/record/782718),
+      and OpenAlex https://openalex.org/W7220626995. According to the official repository
+      abstracts, the thesis implemented a computational search based on the Alon–Tarsi method and
+      Zdeněk Dvořák's strengthening (arXiv:2301.06571) using Picat (CP/SAT solvers) and
+      brute-force verification, establishing that every 3-regular graph on at most 8 vertices
+      satisfies the offline List Edge Coloring Conjecture—thereby establishing offline
+      3-edge-choosability (chi'_l(G8) = 3) of the 8-vertex cubic graph G8. This repository
+      independently reproves listChromaticIndex G8 = 3 in Lean 4 (Nullstellensatz.lean,
+      Choosability.lean) via 64 kernel-checked Combinatorial Nullstellensatz witnesses, while
+      adding the online disproof paintChromaticIndex G8 = 4. Verification disclosure (2026-12-06):
+      Handle System resolution (hdl.handle.net/api/handles/20.500.11956/213325), the NUŠL
+      MARCXML/OAI-PMH record (oai:invenio.nusl.cz:782718), and the OpenAlex record (W7220626995)
+      were independently verified live, confirming the Czech and English titles, author, advisor,
+      referee, institution, defense date (2026-09-09), and official Czech/English abstracts; the
+      thesis PDF full text itself (marked info:eu-repo/semantics/restrictedAccess in NUŠL, with
+      direct HTTP requests to dspace.cuni.cz timing out on 2026-12-06) was not independently
+      inspected live, so attribution rests strictly on the live-verified repository metadata and
+      abstracts (which address only the offline conjecture and do not mention on-line list
+      colouring or paintability).
   - title: "The tournament scheduling problem with absences"
     type: paper
     id: "doi:10.1016/j.ejor.2016.04.056"
@@ -212,7 +284,11 @@ review:
     No independent human mathematical peer review has been performed yet; Toru Tanaka
     supervised the workflow as responsible author and maintainer. Palomar Comparator checks
     the two headline theorems listed in comparator.json; Lean 4.35.0 checks both those
-    theorems and all supporting modules in OnlineListEdgeColouring/.
+    theorems and all supporting modules in OnlineListEdgeColouring/. A 12-venue public prior-art
+    search and OpenAlex/arXiv forward-citation audit completed on 2026-12-06 (detailed in
+    sources[0].note and README.md) found no prior counterexample to Schauz's On-line List Edge
+    Coloring Conjecture or prior line-graph separation chi'_P > chi'_l within the searched
+    venues; priority outside those searched venues remains unknown.
 alignment:
   namespace: OnlineListEdgeColouring
   statements:

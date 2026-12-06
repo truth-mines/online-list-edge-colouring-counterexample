@@ -79,6 +79,11 @@
       "identifier": "10.1006/jcta.1996.0001",
       "relation": "cites",
       "scheme": "doi"
+    },
+    {
+      "identifier": "20.500.11956/213325",
+      "relation": "cites",
+      "scheme": "handle"
     }
   ]
 }

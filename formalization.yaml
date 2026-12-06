@@ -266,11 +266,13 @@ fidelity:
     (2) IsChoosable quantifies over colour types `α : Type` (universe `Type 0`). For every
     finite graph, any finite collection of finite colour lists injects into `ℕ : Type`, so
     restricting `α` to `Type` is mathematically equivalent to allowing arbitrary colour universes.
-    (3) Paintable H W t is defined as an inductive predicate whose constructor carries Painter's
+    (3) Paintable H W t is defined as an inductive predicate whose constructor requires every
+    uncoloured vertex to hold at least one token (`∀ v ∈ W, 1 ≤ t v`) and carries Painter's
     response function `answer : Finset V → Finset V` on nonempty subsets `U ⊆ W`. Game.lean
     proves `paintable_iff`, showing equivalence with the standard alternating-quantifier
-    turn-by-turn formulation (`∀ U ⊆ W, U.Nonempty → ∃ I ⊆ U, H.IsIndepSet I ∧ Paintable H
-    (W \ I) (fun v => if v ∈ U then t v - 1 else t v)`).
+    turn-by-turn formulation (`Paintable H W t ↔ (∀ v ∈ W, 1 ≤ t v) ∧ ∀ U ⊆ W, U.Nonempty →
+    ∃ I ⊆ U, H.IsIndepSet (I : Set V) ∧ Paintable H (W \ I) (fun v => if v ∈ U then t v - 1
+    else t v)`).
     (4) chromaticIndex G takes values in `ℕ∞` (matching Mathlib's `SimpleGraph.chromaticNumber`),
     while `listChromaticIndex G` and `paintChromaticIndex G` take values in `ℕ` via `sInf`
     (guaranteed nonempty for every finite graph); OnlineListEdgeColouringConjecture compares
